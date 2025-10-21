@@ -191,12 +191,31 @@ class QueryRunner():
             w.one_result(stats)
 
     def _output_stats_row_to_file(self, stats, stat_file):
-        writer = csv.DictWriter(stat_file, dialect='excel',
-                                fieldnames=stats.columns())
-        if self._first_stat:
-            self._first_stat = False
-            writer.writeheader()
-        writer.writerow(stats.row_values())
+        """TODO: Implement this function"""
+        # Open file in append mode to allow multiple writes
+        with open(stat_file, 'a', newline='') as f:
+            writer = csv.writer(f)
+        
+            # Write header row if this is the first time writing stats
+            if self._first_stat:
+                if hasattr(stats, 'keys'):
+                    # If stats is dict-like, use keys as header
+                    writer.writerow(stats.keys())
+                elif hasattr(stats, '_fields'):
+                    # If stats is namedtuple-like, use field names
+                    writer.writerow(stats._fields)
+                self._first_stat = False
+        
+            # Write the data row
+            if hasattr(stats, 'values'):
+                # If stats is dict-like, use values
+                writer.writerow(stats.values())
+            elif hasattr(stats, '_fields'):
+                # If stats is namedtuple-like, convert to list
+                writer.writerow(list(stats))
+            else:
+                # If stats is already iterable (list, tuple, etc.)
+                writer.writerow(stats)
 
     def _read_if_file(self, obj):
         val = obj
