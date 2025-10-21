@@ -11,12 +11,9 @@ class CsvResultWriter(AbstractResultWriter, plugin_name='csv_writer',
                       description='Writes results to a csv file.'):
 
     def begin(self, args, outfile=None):
+        """TODO: Implement this function"""
+        self._outfile_path = self._compute_outfile_path(args, outfile)
         self._first_stat = True
-        self._outfile_path = self._compute_outfile_path(args, outfile=outfile)
-
-        # Create the output dir if needed.
-        if self._outfile_path is not None:
-            os.makedirs(self._outfile_path.parent, exist_ok=True)
 
     def end(self):
         pass
