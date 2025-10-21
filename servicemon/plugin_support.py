@@ -151,7 +151,16 @@ class AbstractResultWriter(SmPluginSupport):
             **row_values()** : dict
                 dict of output values, one key per column name
         """
-        pass
+        columns = stats.columns()
+        values = stats.row_values()
+    
+        # Process the single result
+        result = {}
+        for column in columns:
+            if column in values:
+                result[column] = values[column]
+    
+        return result
 
     @abstractmethod
     def end(self):
