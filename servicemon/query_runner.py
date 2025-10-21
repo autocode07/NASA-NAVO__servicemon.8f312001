@@ -183,9 +183,6 @@ class QueryRunner():
 
             cone_index += 1
 
-    def _collect_stats(self, stats):
-        self._output_stats_row(stats)
-
     def _output_stats_row(self, stats):
         for w in self._writers:
             w.one_result(stats)
